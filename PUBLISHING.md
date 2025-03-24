@@ -71,10 +71,56 @@ This repository includes the following GitHub automation:
    - It installs dependencies, builds the package, and runs tests
    - Check the status of these checks in the GitHub UI before publishing
 
-2. **Dependabot Security Updates**:
+2. **Automated Release Process**:
+   - When you push a version tag (e.g., `v1.0.0`), a GitHub Actions workflow automatically:
+     - Runs tests and builds the package
+     - Creates a GitHub Release with release notes
+     - Publishes the package to npm
+   - This requires an NPM_TOKEN secret to be configured in your GitHub repository
+
+3. **Automated Changelog Generation**:
+   - Use the "Prepare Release" workflow in the GitHub Actions tab
+   - Select the release type (major, minor, patch)
+   - The workflow will:
+     - Update the version in package.json
+     - Update CHANGELOG.md based on commit messages
+     - Create a git tag
+     - Push changes and tag to the repository
+   - This workflow works best with [Conventional Commits](https://www.conventionalcommits.org/)
+
+4. **Dependabot Security Updates**:
    - Dependabot is configured to create pull requests for security updates
    - These PRs are created monthly and limited to 5 open PRs at a time
    - Review and merge these PRs promptly to keep dependencies secure
+
+## Automated Publishing Workflow
+
+With the GitHub automation in place, here's the recommended workflow for publishing:
+
+1. Make changes using conventional commit messages:
+   - `feat: add new feature` (triggers a MINOR version bump)
+   - `fix: resolve bug` (triggers a PATCH version bump)
+   - `docs: update documentation` (no version bump)
+   - `BREAKING CHANGE: description` (triggers a MAJOR version bump)
+
+2. When ready to release:
+   - Go to the "Actions" tab in GitHub
+   - Select the "Prepare Release" workflow
+   - Click "Run workflow"
+   - Select the release type (patch, minor, major)
+   - Click "Run workflow"
+
+3. The automation will:
+   - Update the version in package.json
+   - Update CHANGELOG.md
+   - Create a git tag
+   - Push changes and tag
+   - Trigger the "Release" workflow which will:
+     - Run tests
+     - Create a GitHub Release
+     - Publish to npm
+
+This automated process replaces the manual steps in the "Publishing" and "After Publishing" sections.
 
 ## Troubleshooting
 

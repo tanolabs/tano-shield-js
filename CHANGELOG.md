@@ -9,7 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - GitHub Actions CI workflow for automated testing
+- Automated release workflow for streamlined publishing
+- Automated changelog generation with conventional commits support
 - Dependabot configuration for security updates
+- Added .gitignore file with appropriate patterns
 
 ## [0.1.0] - 2025-03-24
 
