@@ -1,0 +1,45 @@
+# Source files
+src/
+
+# Development files
+.babelrc
+babel.config.json
+.eslintrc
+.eslintignore
+.prettierrc
+.prettierignore
+.editorconfig
+.vscode/
+.idea/
+.github/
+
+# Test files
+test/
+tests/
+__tests__/
+coverage/
+.nyc_output/
+
+# Examples
+examples/
+
+# Build tools
+rollup.config.js
+webpack.config.js
+tsconfig.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+
+# Misc
+.DS_Store
+.env
+.env.*
+*.tgz
