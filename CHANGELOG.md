@@ -5,6 +5,12 @@ All notable changes to the Tano Shield JavaScript package will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- GitHub Actions CI workflow for automated testing
+- Dependabot configuration for security updates
+
 ## [0.1.0] - 2025-03-24
 
 ### Added

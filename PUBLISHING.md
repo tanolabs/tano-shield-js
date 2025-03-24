@@ -62,6 +62,20 @@ This document outlines the steps to publish the Tano Shield package to npm.
 
 3. Announce the new release to users through appropriate channels.
 
+## GitHub Automation
+
+This repository includes the following GitHub automation:
+
+1. **Continuous Integration (CI)**:
+   - A GitHub Actions workflow runs automatically on every push and pull request
+   - It installs dependencies, builds the package, and runs tests
+   - Check the status of these checks in the GitHub UI before publishing
+
+2. **Dependabot Security Updates**:
+   - Dependabot is configured to create pull requests for security updates
+   - These PRs are created monthly and limited to 5 open PRs at a time
+   - Review and merge these PRs promptly to keep dependencies secure
+
 ## Troubleshooting
 
 - If you get an error about the package name being taken, you may need to use a different scope or package name.
